@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#122033">
+  <title>EmuDeck RGSX</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">RG</div>
+        <div>
+          <h1>EmuDeck RGSX</h1>
+          <p>Local RGSX-compatible app</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Catalog</h2>
+          <button id="sync-button" class="secondary">Sync</button>
+        </div>
+        <p id="catalog-status" class="muted">Checking catalog…</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Save To</h2>
+        </div>
+        <select id="storage-target"></select>
+        <p id="storage-path" class="muted"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Default ROM Root</h2>
+          <button id="browse-root" class="secondary">Browse</button>
+        </div>
+        <input id="roms-root" type="text" placeholder="/home/deck/Emulation/roms">
+        <button id="save-settings" class="primary">Save Settings</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Sources</h2>
+          <button id="add-source" class="secondary">Add</button>
+        </div>
+        <div id="sources" class="sources-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Downloads</h2>
+        </div>
+        <div id="downloads" class="downloads"></div>
+      </section>
+    </aside>
+
+    <main class="content">
+      <section class="toolbar">
+        <input id="platform-filter" type="search" placeholder="Search platforms">
+        <input id="game-filter" type="search" placeholder="Search games in selected platform">
+      </section>
+
+      <section class="split">
+        <div class="platforms">
+          <div id="platforms" class="card-grid"></div>
+        </div>
+
+        <div class="games">
+          <div class="games-header">
+            <div>
+              <h2 id="games-title">Select a platform</h2>
+              <p id="games-count" class="muted"></p>
+            </div>
+            <div id="platform-downloads" class="source-actions"></div>
+          </div>
+          <div id="games-list" class="games-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="browser-dialog">
+    <form method="dialog" class="browser-form">
+      <div class="panel-header">
+        <h2>Choose Folder</h2>
+        <button value="cancel" class="ghost">Close</button>
+      </div>
+      <p id="browser-path" class="muted"></p>
+      <div id="browser-directories" class="browser-list"></div>
+      <menu class="browser-actions">
+        <button id="browser-up" type="button" class="secondary">Up</button>
+        <button id="browser-select" type="button" class="primary">Use This Folder</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="source-dialog">
+    <form method="dialog" class="browser-form">
+      <div class="panel-header">
+        <h2 id="source-dialog-title">Add Source</h2>
+        <button value="cancel" class="ghost">Close</button>
+      </div>
+      <input id="source-name" type="text" placeholder="Source name">
+      <select id="source-kind">
+        <option value="zip_url">ZIP URL</option>
+        <option value="zip_file">ZIP File</option>
+        <option value="directory">Directory</option>
+      </select>
+      <div class="field-row">
+        <input id="source-location" type="text" placeholder="https://example.com/games.zip or /path/to/catalog">
+        <button id="browse-source" type="button" class="secondary">Browse</button>
+      </div>
+      <menu class="browser-actions">
+        <button id="save-source" type="button" class="primary">Save Source</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="variant-dialog">
+    <form method="dialog" class="browser-form">
+      <div class="panel-header">
+        <h2>Choose Source</h2>
+        <button value="cancel" class="ghost">Close</button>
+      </div>
+      <p id="variant-title" class="muted"></p>
+      <div id="variant-list" class="browser-list"></div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
